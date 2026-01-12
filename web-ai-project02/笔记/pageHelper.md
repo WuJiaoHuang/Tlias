@@ -1,0 +1,6 @@
+1. 在maven中引入pageHelper的依赖
+2. 定义Mapper接口的查询方法，无需考虑分页
+3. 在Service方法中实现分页查询
+
+使用pageHelper的sql语句不能用分号
+PageHelper仅仅对紧跟在其后的第一个查询语句进行分页处理

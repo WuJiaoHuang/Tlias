@@ -1,0 +1,17 @@
+spring:
+  #项目名字
+  application:
+    name: tlias-web-management
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
+    password: Wjh20050705
+    url: jdbc:mysql://localhost:3306/tlias?useSSL=false&serverTimezone=Asia/Shanghai&characterEncoding=utf8
+
+#Mybatis相关配置
+
+mybatis:
+  configuration:
+    #日志输出配置:把日志输出到控制台
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    map-underscore-to-camel-case: true
