@@ -1,6 +1,7 @@
 package org.wujiaohuang.mapper;
 
 
+import org.apache.ibatis.annotations.Insert;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Options;
 import org.apache.ibatis.annotations.Select;
@@ -20,7 +21,9 @@ public interface EmpMapper {
     //分页查询
     public List<Emp> list(EmpQueryParam empQueryParam);
 
+    //获取到对象生成的主键，并且把主键封装到employ.id
     @Options(useGeneratedKeys = true,keyProperty = "id")
-    //获取到对象生成的主键，并且把主键封装到emp.id
-    void add(Emp employ);
+    @Insert("insert into emp(username,name,gender,phone,job,salary,create_time,update_time,dept_id,entry_date)\n" +
+            "values(#{username},#{name},#{gender},#{phone},#{job},#{salary},#{createTime},#{updateTime},#{deptId},#{entryDate})\n")
+    void insert(Emp employ);
 }

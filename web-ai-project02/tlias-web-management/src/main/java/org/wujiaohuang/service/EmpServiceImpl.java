@@ -7,15 +7,14 @@ import com.github.pagehelper.PageInfo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.wujiaohuang.mapper.EmpExprMapper;
 import org.wujiaohuang.mapper.EmpMapper;
-import org.wujiaohuang.pojo.Emp;
-import org.wujiaohuang.pojo.EmpExpr;
-import org.wujiaohuang.pojo.EmpQueryParam;
-import org.wujiaohuang.pojo.PageResult;
+import org.wujiaohuang.pojo.*;
 
+import java.beans.Transient;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -27,6 +26,8 @@ public class EmpServiceImpl implements EmpService{
     @Autowired
     private EmpExprMapper empExprMapper;
 
+    @Autowired
+    private EmpLogService empLogService;
     @Override
     public PageResult<Emp> page(EmpQueryParam empQueryParam) {
         //设置分页参数
@@ -37,38 +38,35 @@ public class EmpServiceImpl implements EmpService{
         return new PageResult<Emp>(p.getTotal(),p.getResult());
     }
 
+
+    @Transactional
     @Override
-    public void add(Emp employ) {
-        //添加员工基础信息
-        employ.setCreateTime(LocalDateTime.now());
-        employ.setUpdateTime(LocalDateTime.now());
-        empMapper.add(employ);
+    public void add(Emp emp) {
+        try {
+            //添加员工基础信息
+            emp.setCreateTime(LocalDateTime.now());
+            emp.setUpdateTime(LocalDateTime.now());
+            empMapper.insert(emp);
 
 
-        //保存员工工作经历信息
-        List<EmpExpr> exprList = employ.getExprList();
-        if(!CollectionUtils.isEmpty(exprList)){
-            //遍历集合，为empId赋值
-            exprList.forEach(empExpr ->
-                    {
-                        empExpr.setEmpId(employ.getId());
-                    }
+            //保存员工工作经历信息
+            List<EmpExpr> exprList = emp.getExprList();
+            if (!CollectionUtils.isEmpty(exprList)) {
+                //遍历集合，为empId赋值
+                exprList.forEach(empExpr ->
+                        {
+                            empExpr.setEmpId(emp.getId());
+                        }
 
-            );
+                );
 
-            empExprMapper.insertBatch(exprList);
+                empExprMapper.insertBatch(exprList);
+            }
+        }finally {
+            //记录操作日志
+            EmpLog emplog = new EmpLog(null,LocalDateTime.now(),"新增员工:"+emp);
+            empLogService.insertLog(emplog);
         }
+
     }
-//
-//    @Override
-//    public PageResult<Emp> page(Integer page, Integer pageSize,String name, Integer gender,  LocalDate begin, LocalDate end) {
-//        // 设置分页参数
-//        PageHelper.startPage(page, pageSize);
-//
-//        // 执行查询
-//        List<Emp> empList = empMapper.list(name, gender, begin,end);
-//        //封装pageHelper返回的查询结果，将结果强转为Page<Emp>
-//        Page<Emp> p = (Page<Emp>) empList;
-//        return new PageResult<Emp>(p.getTotal(),p.getResult());
-//    }
 }
