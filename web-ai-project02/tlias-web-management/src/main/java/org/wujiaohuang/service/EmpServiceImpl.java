@@ -3,20 +3,16 @@ package org.wujiaohuang.service;
 
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
-import com.github.pagehelper.PageInfo;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
-import org.springframework.web.bind.annotation.RequestParam;
 import org.wujiaohuang.mapper.EmpExprMapper;
 import org.wujiaohuang.mapper.EmpMapper;
 import org.wujiaohuang.pojo.*;
 
-import java.beans.Transient;
-import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -68,5 +64,31 @@ public class EmpServiceImpl implements EmpService{
             empLogService.insertLog(emplog);
         }
 
+    }
+
+    @Override
+    @Transactional(rollbackFor = {Exception.class})
+    public void delete(int[] idArray) {
+        empMapper.delete(idArray);
+        empExprMapper.delete(idArray);
+    }
+
+    @Override
+    @Transactional(rollbackFor = {Exception.class})
+    public Emp getById(int id) {
+
+        Emp emp = empMapper.getById(id);
+        ArrayList<EmpExpr> expr = empExprMapper.getById(id);
+        emp.setExprList(expr);
+        return emp;
+    }
+
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public void updateEmp(Emp emp) {
+        emp.setUpdateTime(LocalDateTime.now());
+        empMapper.update(emp);
+        empExprMapper.deleteByID(emp);
+        empExprMapper.addByID(emp);
     }
 }

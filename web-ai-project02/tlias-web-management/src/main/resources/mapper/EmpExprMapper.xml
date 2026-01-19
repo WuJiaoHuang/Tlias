@@ -10,4 +10,19 @@
             (#{expr.empId},#{expr.begin},#{expr.end},#{expr.company},#{expr.job})
         </foreach>
     </insert>
+    <insert id="addByID">
+        insert into emp_expr(emp_id,begin,end,company,job) values
+        <foreach collection="exprList" item="empExpr" separator="," >
+            (#{empExpr.empId},#{empExpr.begin},#{empExpr.end},#{empExpr.company},#{empExpr.job})
+        </foreach>
+
+
+    </insert>
+
+    <delete id="delete">
+        delete from emp_expr where id in
+        <foreach collection="idArray" item = "id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
 </mapper>

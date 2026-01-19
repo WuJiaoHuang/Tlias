@@ -42,4 +42,24 @@ public class EmpController {
         empService.add(employ);
         return Result.success();
     }
+    @DeleteMapping
+    public Result delete(@RequestParam int[] ids){
+        log.info("删除员工");
+        empService.delete(ids);
+        return Result.success();
+    }
+
+    @GetMapping("/{id}")
+    public Result getByID(@PathVariable int id){
+        log.info("通过id查询员工");
+        Emp emp = empService.getById(id);
+        return Result.success(emp);
+
+    }
+
+    @PutMapping
+    public Result updateEmp(@RequestBody Emp emp){
+        empService.updateEmp(emp);
+        return Result.success();
+    }
 }

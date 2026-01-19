@@ -23,7 +23,16 @@ public interface EmpMapper {
 
     //获取到对象生成的主键，并且把主键封装到employ.id
     @Options(useGeneratedKeys = true,keyProperty = "id")
-    @Insert("insert into emp(username,name,gender,phone,job,salary,create_time,update_time,dept_id,entry_date)\n" +
-            "values(#{username},#{name},#{gender},#{phone},#{job},#{salary},#{createTime},#{updateTime},#{deptId},#{entryDate})\n")
+    @Insert("insert into emp(username,name,gender,phone,job,salary,create_time,update_time,dept_id,entry_date,image)\n" +
+            "values(#{username},#{name},#{gender},#{phone},#{job},#{salary},#{createTime},#{updateTime},#{deptId},#{entryDate},#{image})\n")
     void insert(Emp employ);
+
+
+
+    void delete(int[] idArray);
+
+    @Select("select * from emp where id = #{id}")
+    Emp getById(int id);
+
+    void update(Emp emp);
 }

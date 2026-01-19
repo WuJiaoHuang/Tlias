@@ -12,5 +12,11 @@ public interface EmpService {
     PageResult<Emp> page(EmpQueryParam empQueryParam);
 
     void add(Emp employ);
+
+    void delete(int[] idArray);
+
+    Emp getById(int id);
+
+    void updateEmp(Emp emp);
     //PageResult<Emp> page(Integer page, Integer pageSize,String name, Integer gender, LocalDate begin, LocalDate end);
 }

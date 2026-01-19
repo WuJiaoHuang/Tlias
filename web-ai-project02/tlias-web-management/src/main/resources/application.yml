@@ -26,3 +26,16 @@ logging:
   level:
     org.springframework.jdbc.support.JdbcTransactionManager: debug
 
+
+#  private String endpoint = "https://oss-cn-beijing.aliyuncs.com";
+#  private String bucketName = "java-ai-wujiaohuang";
+#  private String region = "cn-beijing";
+
+
+aliyun:
+  oss:
+    endpoint: https://oss-cn-beijing.aliyuncs.com
+    bucketName: java-ai-wujiaohuang
+    region: cn-beijing
+
+

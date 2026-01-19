@@ -3,6 +3,52 @@
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="org.wujiaohuang.mapper.EmpMapper">
+    <update id="update">
+        update emp
+        <set>
+            <if test="username!=null">
+                username = #{username},
+            </if>
+            <if test="password!=null">
+                password = #{password},
+            </if>
+            <if test="name!=null">
+                name = #{name},
+            </if>
+            <if test="gender!=null">
+                gender = #{gender},
+            </if>
+            <if test="phone!=null">
+                phone=#{phone},
+            </if>
+            <if test="job!=null">
+                job=#{job},
+            </if>
+            <if test="salary!= null">
+                salary = #{salary},
+            </if>
+            <if test="image!= null">
+                image = #{image},
+            </if>
+            <if test="entryDate!= null">
+                entry_date = #{entryDate},
+            </if>
+            update_time = #{updateTime}
+        </set>
+        where id = #{id}
+
+
+
+
+    </update>
+    <delete id="delete">
+        delete from emp
+        where id in
+        <foreach collection="idArray" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+
+    </delete>
 
     <!-- 这里的resultType代表的是单条记录返回的类型-->
     <select id="list" resultType="org.wujiaohuang.pojo.Emp">
