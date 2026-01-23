@@ -1,18 +1,19 @@
 package org.wujiaohuang.mapper;
 
 
-import org.apache.ibatis.annotations.Insert;
-import org.apache.ibatis.annotations.Mapper;
-import org.apache.ibatis.annotations.Options;
-import org.apache.ibatis.annotations.Select;
+import org.apache.ibatis.annotations.*;
 import org.wujiaohuang.pojo.Emp;
 import org.wujiaohuang.pojo.EmpQueryParam;
 
-import java.time.LocalDate;
 import java.util.List;
+import java.util.Map;
 
 @Mapper
 public interface EmpMapper {
+
+    //统计员工性别
+    @MapKey("")
+    List<Map<String, Object>> getEmpGender();
 
     //查询总记录
     @Select("select count(*) from emp e left join dept d on e.dept_id=d.id")
@@ -35,4 +36,10 @@ public interface EmpMapper {
     Emp getById(int id);
 
     void update(Emp emp);
+
+    //统计员工职位人数
+    @MapKey("")
+    List<Map<String, Object>> countEmpJobData();
+
+
 }
