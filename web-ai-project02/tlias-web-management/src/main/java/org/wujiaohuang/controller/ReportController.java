@@ -8,7 +8,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.wujiaohuang.pojo.JobOption;
 import org.wujiaohuang.pojo.Result;
+import org.wujiaohuang.pojo.StudentOption;
 import org.wujiaohuang.service.ReportService;
+import org.wujiaohuang.service.StudentService;
 
 import java.util.List;
 import java.util.Map;
@@ -34,5 +36,16 @@ public class ReportController {
         log.info("统计员工性别人数");
         List<Map<String,Object>> result = reportService.getEmpGenderData();
         return Result.success(result);
+    }
+    @GetMapping("/studentDegreeData")
+    public Result getStudentDegree(){
+        List<Map<String,Object>> result = reportService.getStudentDegree();
+        return Result.success(result);
+    }
+
+    @GetMapping("/studentCountData")
+    public Result getStudentCountData(){
+        StudentOption s = reportService.getStudentCountData();
+        return Result.success(s);
     }
 }

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.wujiaohuang.mapper.StudentMapper">
+    <insert id="addStudent">
+        insert into student(name,no,gender,phone,degree,clazz_id,id_card,is_college,address,graduation_date)
+        values(#{name},#{no},#{gender},#{phone},#{degree},#{clazzId},#{idCard},#{isCollege},#{address},#{graduationDate})
+
+    </insert>
+    <update id="editStudent">
+        update student
+        set name = #{name},
+        no = #{no},
+        phone = #{phone},
+        gender = #{gender},
+        degree = #{degree},
+        <if test="idCard!=null">
+            id_card = #{idCard},
+        </if>
+        <if test="isCollege!=null">
+            is_college = #{isCollege},
+        </if>
+        <if test="address!=null">
+            address = #{address},
+        </if>
+        <if test="graduationDate!= null">
+            graduation_date = #{graduationDate},
+        </if>
+        violation_count = #{violationCount},
+        violation_score = #{violationScore},
+        clazz_Id = #{clazzId}
+        where id = #{id}
+
+
+    </update>
+    <delete id="deleteById">
+        delete from student where id in
+        <foreach collection="ids" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <select id="studentPage" resultType="org.wujiaohuang.pojo.Student">
+        select s.id,s.name,s.no, s.gender,s.phone,s.degree,s.id_card,s.is_college,s.address,s.graduation_date,s.violation_count,s.violation_score,s.clazz_id,c.name clazz_name,s.create_time,s.update_time
+        from student s left join clazz c
+        on s.clazz_id = c.id
+        <where>
+            <if test="name!=null and name!=''">
+                s.name = #{name}
+            </if>
+            <if test="clazzId!= null">
+                and s.clazz_id = #{clazzId}
+            </if>
+            <if test="degree!=null">
+                and degree = #{degree}
+            </if>
+        </where>
+    </select>
+    <select id="getStudentDegree" resultType="java.util.Map">
+        select (case when degree=1 then '初中' when degree = 2 then '高中' when degree=3 then '大专' when degree=4 then '本科' when degree=5 then '硕士' when degree=6 then '博士' end)name,count(degree) value
+        from student
+        group by degree
+    </select>
+</mapper>

@@ -7,6 +7,22 @@
         insert into clazz(name,room,begin_date,end_date,master_id,subject,create_time,update_time)
         values(#{name},#{room},#{beginDate},#{endDate},#{masterId},#{subject},#{createTime},#{updateTime})
     </insert>
+    <update id="edit">
+        update clazz
+        set name = #{name},
+        room = #{room},
+        begin_date = #{beginDate},
+        end_date = #{endDate},
+        master_id = #{masterId},
+        update_time = #{updateTime},
+        <if test="subject!=null">
+            subject = #{subject}
+        </if>
+        where id = #{id}
+
+
+
+    </update>
 
     <select id="getData" resultType="org.wujiaohuang.pojo.clazz">
         select c.id,c.name,c.room,c.begin_date,c.end_date,c.master_id,e.name masterName,c.create_time,c.update_time,
@@ -23,5 +39,13 @@
                 c.begin_date &gt;= #{p.begin} and c.end_date &lt;= #{p.end}
             </if>
         </where>
+    </select>
+    <select id="StudentCountData" resultType="java.util.Map">
+        select name,count(*) num
+        from clazz
+        group by name
+
+
+
     </select>
 </mapper>

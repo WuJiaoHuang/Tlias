@@ -6,6 +6,8 @@ import org.wujiaohuang.pojo.ClazzQueryParam;
 import org.wujiaohuang.pojo.clazz;
 import org.wujiaohuang.pojo.clazzResult;
 
+import java.util.List;
+
 
 public interface ClazzService {
 
@@ -17,4 +19,8 @@ public interface ClazzService {
     void addClazz(clazz c);
 
     clazz searchById(Integer id);
+
+    void edit(clazz c);
+
+    List<clazz> listAll();
 }

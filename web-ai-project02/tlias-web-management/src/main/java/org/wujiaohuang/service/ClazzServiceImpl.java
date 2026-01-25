@@ -44,4 +44,16 @@ public class ClazzServiceImpl implements  ClazzService{
     public clazz searchById(Integer id) {
         return clazzMapper.searchById(id);
     }
+
+    @Override
+    public void edit(clazz c) {
+        c.setUpdateTime(LocalDateTime.now());
+        clazzMapper.edit(c);
+    }
+
+    @Override
+    public List<clazz> listAll() {
+        List<clazz> result = clazzMapper.listAll();
+        return result;
+    }
 }

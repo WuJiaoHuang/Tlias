@@ -9,6 +9,7 @@ import org.wujiaohuang.pojo.clazz;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Map;
 
 @Mapper
 public interface ClazzMapper {
@@ -23,4 +24,11 @@ public interface ClazzMapper {
 
     @Select("select * from clazz where id = #{id}")
     clazz searchById(Integer id);
+
+    void edit(clazz c);
+
+    @Select("select * from clazz")
+    List<clazz> listAll();
+
+    List<Map<String, Object>> StudentCountData();
 }
