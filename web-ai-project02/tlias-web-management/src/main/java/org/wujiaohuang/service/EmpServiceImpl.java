@@ -3,6 +3,7 @@ package org.wujiaohuang.service;
 
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -10,11 +11,16 @@ import org.springframework.util.CollectionUtils;
 import org.wujiaohuang.mapper.EmpExprMapper;
 import org.wujiaohuang.mapper.EmpMapper;
 import org.wujiaohuang.pojo.*;
+import org.wujiaohuang.utils.JwtUtils;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
+
+@Slf4j
 @Service
 public class EmpServiceImpl implements EmpService{
     @Autowired
@@ -90,5 +96,24 @@ public class EmpServiceImpl implements EmpService{
         empMapper.update(emp);
         empExprMapper.deleteByID(emp);
         empExprMapper.addByID(emp);
+    }
+
+    @Override
+    public LoginInfo login(Emp emp) {
+         //调用mapper接口，根据用户名和密码查询员工信息
+        Emp e = empMapper.selectByUsernameAndPassword(emp);
+        //判断：是否存在这个员工，如果存在，组装登录成功信息
+        if(e != null){
+            log.info("登录成功，员工信息:{}",e);
+            //生成Jwt令牌
+            Map<String,Object> claims = new HashMap<>();
+            claims.put("id",e.getId());
+            claims.put("username",e.getUsername());
+
+            String jwt = JwtUtils.generateToken(claims);
+            return new LoginInfo(e.getId(),e.getUsername(),e.getName(),jwt);
+
+        }
+        return null;
     }
 }

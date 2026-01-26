@@ -41,5 +41,6 @@ public interface EmpMapper {
     @MapKey("")
     List<Map<String, Object>> countEmpJobData();
 
-
+    @Select("select * from emp where username = #{username} and password=#{password}")
+    Emp selectByUsernameAndPassword(Emp emp);
 }
